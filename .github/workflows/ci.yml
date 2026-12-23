@@ -13,8 +13,13 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python scripts
-        run: python3 -m py_compile train_two_souls_lora.py rlvr_guardrail_sandbox.py
-      - name: Validate Colab notebook JSON
-        run: python3 -m json.tool notebooks/ori_two_souls_lora_colab.ipynb > /dev/null
+        run: python3 -m py_compile train_two_souls_lora.py rlvr_guardrail_sandbox.py dignity_gate.py
+      - name: Validate JSON specs & Colab notebook
+        run: |
+          python3 -m json.tool notebooks/ori_two_souls_lora_colab.ipynb > /dev/null
+          python3 -m json.tool spec/dignity-gate-v2.schema.json > /dev/null
+          python3 -m json.tool ontology/mind-consciousness-moral-agency.json > /dev/null
       - name: Run standalone RLVR guardrail sandbox self-test
         run: python3 rlvr_guardrail_sandbox.py --self-test
+      - name: Run ORI-DIGNITY-GATE-V2 self-test
+        run: python3 dignity_gate.py --self-test

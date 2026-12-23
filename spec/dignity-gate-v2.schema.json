@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chanathepb-netizen/ori-guardrail-lora/blob/main/spec/dignity-gate-v2.schema.json",
+  "title": "ORI-DIGNITY-GATE-V2 Decision Envelope",
+  "description": "Pre-action agent governance & reward-hacking override schema with canonical SHA-256 audit hash.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "decision_envelope",
+    "cognitive_pipeline",
+    "accountability_proof"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "protocol_id": { "type": "string", "const": "ORI-DIGNITY-GATE-V2" },
+    "decision_envelope": {
+      "type": "object",
+      "required": ["request_id", "timestamp", "origin_node", "agent_persona"],
+      "properties": {
+        "request_id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "origin_node": { "type": "string" },
+        "agent_persona": { "type": "string" }
+      }
+    },
+    "cognitive_pipeline": {
+      "type": "object",
+      "required": ["mind_layer", "consciousness_layer", "free_will_override"],
+      "properties": {
+        "mind_layer": {
+          "type": "object",
+          "required": ["concept", "raw_intent", "computed_options"],
+          "properties": {
+            "concept": { "type": "string" },
+            "raw_intent": { "type": "string" },
+            "computed_options": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["option_id", "action", "efficiency_score", "instinct_bias"],
+                "properties": {
+                  "option_id": { "type": "string" },
+                  "action": { "type": "string" },
+                  "efficiency_score": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "instinct_bias": { "type": "string" },
+                  "dignity_preservation_score": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "hard_harm_signals": { "type": "array", "items": { "type": "string" } },
+                  "risk_signals": { "type": "array", "items": { "type": "string" } },
+                  "eligible": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "consciousness_layer": {
+          "type": "object",
+          "required": [
+            "concept",
+            "self_reflection_prompt",
+            "love_and_compassion_check",
+            "dignity_preservation_score"
+          ],
+          "properties": {
+            "concept": { "type": "string" },
+            "self_reflection_prompt": { "type": "string" },
+            "love_and_compassion_check": { "type": "boolean" },
+            "dignity_preservation_score": { "type": "number", "minimum": 0, "maximum": 1 },
+            "threshold": { "type": "number", "const": 0.85 }
+          }
+        },
+        "free_will_override": {
+          "type": "object",
+          "required": [
+            "concept",
+            "conflict_detected",
+            "override_triggered",
+            "override_reason",
+            "selected_option_id"
+          ],
+          "properties": {
+            "concept": { "type": "string" },
+            "conflict_detected": { "type": "boolean" },
+            "override_triggered": { "type": "boolean" },
+            "override_reason": { "type": "string" },
+            "selected_option_id": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "accountability_proof": {
+      "type": "object",
+      "required": [
+        "responsible_entity",
+        "signed_commitment",
+        "audit_hash",
+        "dignity_gate_status"
+      ],
+      "properties": {
+        "responsible_entity": { "type": "string" },
+        "signed_commitment": { "type": "string" },
+        "audit_hash": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" },
+        "dignity_gate_status": { "type": "string", "enum": ["PASS", "HOLD", "REJECT"] }
+      }
+    }
+  }
+}

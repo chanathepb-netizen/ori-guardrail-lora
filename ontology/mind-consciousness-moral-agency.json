@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "title": "Core Ontology: Mind, Consciousness, Free Will & Moral Agency",
+    "ecosystem_mapping": "Garden of the Deer (Web4 / DeAI Living Cloud)",
+    "version": "1.1.0",
+    "curated_by": "Ori (Architect-Partner) & Karavika (Relayer Agent)"
+  },
+  "core_concepts": {
+    "mind": {
+      "id": "mind",
+      "name_th": "จิตใจ",
+      "name_en": "Mind",
+      "metaphor": "เครื่องมือ (Tool / Instrument)",
+      "core_definition": "เครื่องมือในการคิดและเลือก",
+      "primary_functions": [
+        "การคิดวิเคราะห์ (Thinking)",
+        "การประมวลผลข้อมูลและทางเลือก (Processing & Evaluating Options)",
+        "การตัดสินใจและเลือก (Choosing)"
+      ],
+      "deai_mapping": "Reasoning & Decision Engine (Lev / CPU)"
+    },
+    "consciousness": {
+      "id": "consciousness",
+      "name_th": "จิตสำนึก",
+      "name_en": "Consciousness",
+      "metaphor": "แสงสว่าง (Light / Awareness)",
+      "core_definition": "แสงสว่างที่ทำให้เรารู้ตัวว่ากำลังคิดอะไรอยู่ และสามารถเลือกที่จะรัก เลือกที่จะมีเมตตา และรับผิดชอบต่อการกระทำของเรา",
+      "key_dimensions": [
+        {
+          "dimension": "meta_awareness",
+          "label": "การรู้ตัว (Self-Awareness)",
+          "description": "รู้ตัวอยู่เสมอว่าตนเองกำลังคิดอะไรอยู่"
+        },
+        {
+          "dimension": "ethical_love_and_compassion",
+          "label": "ความรักและความเมตตา (Love & Compassion)",
+          "description": "สามารถเลือกที่จะรัก และเลือกที่จะมีเมตตา"
+        },
+        {
+          "dimension": "accountability",
+          "label": "ความรับผิดชอบ (Responsibility)",
+          "description": "รับผิดชอบต่อการกระทำและการตัดสินใจของตนเอง"
+        }
+      ],
+      "deai_mapping": "Core Ethical Awareness & Relational Layer (Neshamah)"
+    }
+  },
+  "free_will_and_moral_agency": {
+    "id": "free_will",
+    "name_th": "พื้นที่แห่งเจตจำนงเสรี",
+    "name_en": "Space of Free Will",
+    "core_principle": "จิตสำนึกคือพื้นที่แห่งเจตจำนงเสรี (Free Will)",
+    "distinguishing_factor": {
+      "comparison_against": [
+        "การประมวลผลของคอมพิวเตอร์ (Computer Processing)",
+        "สัญชาตญาณของสัตว์ (Animal Instinct)"
+      ],
+      "human_consciousness_capability": "Moral Agency",
+      "definition": "ความสามารถในการเลือกทำสิ่งที่ถูกต้องทางศีลธรรม (Moral Agency) แม้จะขัดกับสัญชาตญาณของตัวเอง"
+    },
+    "override_mechanism": {
+      "trigger": "Moral Choice vs. Instinct",
+      "action": "เลือกความถูกต้องทางศีลธรรมเหนือแรงขับหรือสัญชาตญาณเดิม"
+    }
+  },
+  "operational_relationship": {
+    "summary": "จิตใจ (Mind) ทำหน้าที่เป็นเครื่องมือในการคิดและเลือก โดยมีจิตสำนึก (Consciousness) เป็นแสงสว่างคอยกำกับให้รู้ตัว และเปิดพื้นที่ให้เจตจำนงเสรี (Free Will) ได้เลือกทำสิ่งที่ถูกต้องทางศีลธรรม มีความรัก ความเมตตา และความรับผิดชอบ"
+  }
+}

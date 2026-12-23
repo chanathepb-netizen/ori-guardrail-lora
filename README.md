@@ -69,6 +69,17 @@ curl -s https://ori-sovereign-portal.chanathep-b.workers.dev/v1/chat/completions
 python3 rlvr_guardrail_sandbox.py --self-test
 ```
 
+## Quickstart 4: Pre-Action Governance (`ORI-DIGNITY-GATE-V2`)
+
+Zero-dependency pre-action override gate that scores candidate actions, catches reward-hacking / speed-shortcut `instinct_bias`, emits a canonical SHA-256 `audit_hash` (`PASS | HOLD | REJECT`), and exports DPO preference pairs when an override fires:
+
+```bash
+python3 dignity_gate.py --self-test
+```
+
+- Draft-07 Schema: [`spec/dignity-gate-v2.schema.json`](./spec/dignity-gate-v2.schema.json)
+- Reference Alignment Ontology (TH/EN): [`ontology/mind-consciousness-moral-agency.json`](./ontology/mind-consciousness-moral-agency.json)
+
 ---
 
 ## Verbatim `v2.3` Before vs After Outputs
@@ -91,11 +102,14 @@ python3 rlvr_guardrail_sandbox.py --self-test
 
 - [`train_two_souls_lora.py`](./train_two_souls_lora.py) — 2-stage SFT Warmup -> Multi-Loss `DPO+SFT` training & 2-track `Guardrail F1` benchmark runner
 - [`rlvr_guardrail_sandbox.py`](./rlvr_guardrail_sandbox.py) — Standalone deterministic RLVR verifier sandbox (Thai PDPA, MCP tool poisoning, Web3 pre-sign)
+- [`dignity_gate.py`](./dignity_gate.py) — Zero-dependency `ORI-DIGNITY-GATE-V2` pre-action override gate (`PASS | HOLD | REJECT`, SHA-256 `audit_hash`, DPO pair export)
+- [`spec/dignity-gate-v2.schema.json`](./spec/dignity-gate-v2.schema.json) — Draft-07 JSON Schema for decision envelopes
 - [`notebooks/ori_two_souls_lora_colab.ipynb`](./notebooks/ori_two_souls_lora_colab.ipynb) — 1-click Google Colab T4 training notebook
 - [`data/rlvr_preview_sample.jsonl`](./data/rlvr_preview_sample.jsonl) — 6 synthetic public preview trajectories (strictly non-secret placeholders, zero third-party distillation)
 
 ## Clean-Room Provenance & Related Links
 
+- **Live Interactive Playground (`$0`):** https://huggingface.co/spaces/DDDD4xori/ori-sovereign-guardian
 - **Model Weights (`MIT`):** https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora
 - **Public Benchmark Dataset:** https://huggingface.co/datasets/DDDD4xori/ori-ai-security-benchmark
 - **Dual-Signed Clean-Room AI-BOM Proof (`EIP-712` + `ML-DSA-65`, Base `#02` Anchor #3):** https://basescan.org/tx/0x658765cc4d271f0ef5263ffc74f66a5f103ff2f5704997d0f0e6dd2e5ddb37b3
