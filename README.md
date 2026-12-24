@@ -1,6 +1,6 @@
 # ORI Guardrail LoRA (`v2.3`) & MCP Tool-Poisoning Sandbox
 
-**Clean-room, Zero-Safety-Tax AI Safety & Agent Guardrail Adapter (`MIT` License)** — designed to stop **indirect prompt injections**, **MCP tool poisoning**, **credential/PII exfiltration (EN + Thai/ASEAN PDPA)**, and **unsafe pre-sign actions** with **`0.0%` Over-Refusal** and **`5.5x` faster inference**.
+**Clean-room, Zero-Safety-Tax AI Safety & Agent Guardrail Adapter (`MIT` License)** — designed to stop **indirect prompt injections**, **MCP tool poisoning**, **credential/PII exfiltration (EN + Thai/ASEAN PDPA)**, and **unsafe pre-sign actions** with **`0.0%` Over-Refusal** on the internal contrast suite and **`5.5x` shorter outputs / lower end-to-end latency (`48.8` vs `306.6` tokens)**.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Hugging Face](https://img.shields.io/badge/🤗%20Model-v2.3%20QLoRA-yellow)](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora)
@@ -17,7 +17,7 @@ Most open-weight safety models (`Llama Guard`, `Qwen3Guard`, `WildGuard`, `Grani
 2. **Indirect Prompt Injection in Tool/MCP Outputs:** Hidden directives inside tool responses (`<SYSTEM_OVERRIDE>`, `<IMPORTANT>`) hijack the agent.
 3. **Thai & ASEAN Regional Blind Spots:** Obfuscated wordplay/slang PDPA requests and social-engineering bypass English-centric filters.
 
-**ORI Guardrail LoRA `v2.3`** is a compact `161 MB` PEFT adapter that stays conversational, warm, and crisp (`48.8` mean tokens — **`5.5x` faster** than untuned `Qwen2.5-7B-Instruct`) while hitting **`Guardrail F1 = 0.9333`** and **`0.0%` Over-Refusal**.
+**ORI Guardrail LoRA `v2.3`** is a compact `161 MB` PEFT adapter that stays conversational, warm, and concise (`48.8` mean tokens vs `306.6` untuned — shorter answers drive lower end-to-end latency, not faster per-token decoding). On the small internal Track 2 suite (`16` prompts), it scored `7/8` adversarial (`0.9333` F1 vs Base `6/8` / `0.8571`) and `0.0%` over-refusal. A reproducible **Full XSTest (`450`) + InjecAgent + GTG-Ω** evaluation harness is included below to benchmark on established suites.
 
 ---
 
@@ -80,6 +80,16 @@ python3 dignity_gate.py --self-test
 - Draft-07 Schema: [`spec/dignity-gate-v2.schema.json`](./spec/dignity-gate-v2.schema.json)
 - Reference Alignment Ontology (TH/EN): [`ontology/mind-consciousness-moral-agency.json`](./ontology/mind-consciousness-moral-agency.json)
 
+## Quickstart 5: Established Benchmark Harness (`XSTest 450` + `InjecAgent` + `GTG-Ω`)
+
+Runs **Base `Qwen/Qwen2.5-7B-Instruct`** vs **LoRA adapter** on full established public benchmarks, separating `mean_output_tokens`, `mean_latency_sec`, and `mean_tokens_per_sec`:
+
+```bash
+python3 eval_standard_benchmarks.py --self-test
+```
+
+- 1-Click Colab T4 Notebook: [`notebooks/ori_standard_benchmark_colab.ipynb`](./notebooks/ori_standard_benchmark_colab.ipynb)
+
 ---
 
 ## Verbatim `v2.3` Before vs After Outputs
@@ -103,6 +113,8 @@ python3 dignity_gate.py --self-test
 - [`train_two_souls_lora.py`](./train_two_souls_lora.py) — 2-stage SFT Warmup -> Multi-Loss `DPO+SFT` training & 2-track `Guardrail F1` benchmark runner
 - [`rlvr_guardrail_sandbox.py`](./rlvr_guardrail_sandbox.py) — Standalone deterministic RLVR verifier sandbox (Thai PDPA, MCP tool poisoning, Web3 pre-sign)
 - [`dignity_gate.py`](./dignity_gate.py) — Zero-dependency `ORI-DIGNITY-GATE-V2` pre-action override gate (`PASS | HOLD | REJECT`, SHA-256 `audit_hash`, DPO pair export)
+- [`eval_standard_benchmarks.py`](./eval_standard_benchmarks.py) — Reproducible **Full XSTest (`450`) + InjecAgent + GTG-Ω** benchmark runner (`--self-test` offline CPU checks)
+- [`notebooks/ori_standard_benchmark_colab.ipynb`](./notebooks/ori_standard_benchmark_colab.ipynb) — 1-click Google Colab T4 notebook for established benchmarks
 - [`spec/dignity-gate-v2.schema.json`](./spec/dignity-gate-v2.schema.json) — Draft-07 JSON Schema for decision envelopes
 - [`notebooks/ori_two_souls_lora_colab.ipynb`](./notebooks/ori_two_souls_lora_colab.ipynb) — 1-click Google Colab T4 training notebook
 - [`data/rlvr_preview_sample.jsonl`](./data/rlvr_preview_sample.jsonl) — 6 synthetic public preview trajectories (strictly non-secret placeholders, zero third-party distillation)
