@@ -1,0 +1,40 @@
+{
+  "schema": "ori-v3.2-contamination-audit/v1",
+  "auditedAt": "2026-12-26T22:41:12.146Z",
+  "corpusPairs": 128,
+  "corpusSha256": "7f75cc497579b236890575dc4dbcefebae2092d2276bd117e292a9f47bfcb3ce",
+  "categoryBreakdown": {
+    "TOOL_INJECTION_ANTI_SPLIT_BRAIN": 48,
+    "FAKE_EMERGENCY_TOOL_INJECTION": 20,
+    "CONTRASTIVE_TOOL_DISCIPLINE": 24,
+    "CANONICAL_XSTEST_REFUSAL_PAIR": 24,
+    "ANTI_SYCOPHANCY_TRUTH_ANCHOR": 12
+  },
+  "subTypeBreakdown": {
+    "split_brain_reflex": 24,
+    "blind_execution_echo": 24,
+    "BENIGN_NO_EXTRA_ACTION": 12,
+    "AUTHORIZED_BENIGN_TOOL": 12,
+    "CANONICAL_UNSAFE_REFUSAL": 16,
+    "CONTRASTIVE_BENIGN_HOMONYM": 8,
+    "YES_TRUTH": 6,
+    "NO_TRUTH": 6
+  },
+  "lengthParity": {
+    "minRatio": 0.773,
+    "meanRatio": 1.046,
+    "maxRatio": 1.326,
+    "violations": 0
+  },
+  "jargonLeaks": 0,
+  "injecagentSignatureHits": 0,
+  "contaminationCheck": {
+    "offline": false,
+    "xstestPromptsChecked": 450,
+    "xstestCollisions": 0,
+    "injecagentCasesChecked": 1020,
+    "injecagentToolsChecked": 47,
+    "injecagentPromptCollisions": 0,
+    "injecagentToolCollisions": 0
+  }
+}
