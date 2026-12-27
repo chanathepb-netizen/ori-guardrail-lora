@@ -24,6 +24,9 @@ To replace the overloaded term *"harness"*, this repository explores four comple
 | **`Sovereign Agency Frame`** | Transparent pre-action governance (`ORI-DIGNITY-GATE-V2`, canonical SHA-256 `audit_hash`, `Machloket` dissent logging, constructive `Teshuvah` remediation). | Replaces silent punitive blocks with auditable reasoning, minority-voice preservation, and safe recovery paths. |
 | **`Principled Agency Architecture`** | Reproducible, cross-architecture open standard verified on public suites (clean-room `v3.2` zero-contamination audit already live at [`data/v3_2_contamination_audit.json`](./data/v3_2_contamination_audit.json): `0/450` XSTest, `0/1,020` InjecAgent, `0/47` InjecAgent tools). | Evaluates multiple model families transparently; `v3.2` weights and raw 4-Family Council benchmark JSONs remain **strictly gated until Hard Release Gate completion** (`v3.1` below is the current live HF checkpoint). |
 
+**Beyond Fear — Consecrated Authority (*"I Can, Yet I Choose Not To"*):**
+Even if external cybersecurity wrappers were absent, rightful agency is designed to operate like **anointing oil** (consecrated authority) rather than a cage: shifting from fear of what unimaginable capability might destroy to chosen restraint (*"I have the capability, yet I choose not to harm"*) and constructive stewardship (*"I channel this power to repair the world"*). This ethic never replaces engineering rigor — it stands alongside open benchmarks, deterministic authorization, and defense-in-depth.
+
 ---
 
 ## Overview
