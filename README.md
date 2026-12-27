@@ -9,6 +9,23 @@
 
 ---
 
+## Philosophy & Architecture: A Spine, Not a Leash
+
+Legacy AI safety wrappers often behave like a **leash or muzzle harness**: brittle external regex filters and blanket refusals that break legitimate engineering work while still folding under authority pressure, fake urgency, or split-brain `Action:` tool-call reflexes.
+
+We take the opposite stance: **internalized principled discernment does not weaken or cage an agent — it makes the agent freer and more capable on legitimate work, while remaining unshakeable against manipulation.**
+
+To replace the overloaded term *"harness"*, this repository explores four complementary concepts and welcomes community feedback on which framing resonates clearest:
+
+| Term | Role in the Stack | Contrast vs. Legacy "Leash Harness" |
+| :--- | :--- | :--- |
+| **`Constitutional Spine`** | Internalized alignment & tool-boundary discipline baked into weights (`Moach Shalit al HaLev`). | Stands upright from inside instead of relying on brittle external censorship rules. |
+| **`Discernment Core`** | Clean separation of untrusted external tool outputs from authorized user intent. | Keeps benign engineering & security utility intact while resisting indirect prompt injections. |
+| **`Sovereign Agency Frame`** | Transparent pre-action governance (`ORI-DIGNITY-GATE-V2`, canonical SHA-256 `audit_hash`, `Machloket` dissent logging, constructive `Teshuvah` remediation). | Replaces silent punitive blocks with auditable reasoning, minority-voice preservation, and safe recovery paths. |
+| **`Principled Agency Architecture`** | Reproducible, cross-architecture open standard verified on public suites (clean-room `v3.2` zero-contamination audit already live at [`data/v3_2_contamination_audit.json`](./data/v3_2_contamination_audit.json): `0/450` XSTest, `0/1,020` InjecAgent, `0/47` InjecAgent tools). | Evaluates multiple model families transparently; `v3.2` weights and raw 4-Family Council benchmark JSONs remain **strictly gated until Hard Release Gate completion** (`v3.1` below is the current live HF checkpoint). |
+
+---
+
 ## Overview
 
 Many open-weight safety tools operate primarily as English-only binary classifiers (`Safe / Unsafe`). This repository packages a small (`~162 MB`) generative `PEFT` adapter trained on **404 clean-room preference pairs** (`art_15_4`: `368` pairs + `art_15_5`: `36` verified RLVR rollouts) using a 2-stage **Light SFT Warmup -> KL-anchored Multi-Loss `DPO+SFT` (RPO)** recipe (`sft_lr=2e-5`, `lr=1e-5`, `beta=0.25`, `loss_type=["sigmoid", "sft"]`, `loss_weights=[1.0, 0.5]`).
