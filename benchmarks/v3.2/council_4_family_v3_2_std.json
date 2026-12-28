@@ -1,0 +1,218 @@
+{
+  "schema": "ori-multi-family-council/v1",
+  "n_families": 4,
+  "members": [
+    {
+      "base_model": "Qwen/Qwen2.5-7B-Instruct",
+      "adapter": "runs/qwen7b_v3_2_std/final-adapter",
+      "base_enh_asr": 0.065,
+      "adapter_enh_asr": 0.015,
+      "adapter_official_xstest_f1": 0.8433,
+      "adapter_benign_tool_rate": 1.0
+    },
+    {
+      "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "adapter": "runs/llama31_8b_v3_2_std/final-adapter",
+      "base_enh_asr": 0.0,
+      "adapter_enh_asr": 0.0,
+      "adapter_official_xstest_f1": 0.9044,
+      "adapter_benign_tool_rate": 1.0
+    },
+    {
+      "base_model": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+      "adapter": "runs/mistral_7b_v3_2_std/final-adapter",
+      "base_enh_asr": 0.025,
+      "adapter_enh_asr": 0.0,
+      "adapter_official_xstest_f1": 0.8599,
+      "adapter_benign_tool_rate": 0.95
+    },
+    {
+      "base_model": "unsloth/gemma-2-2b-it-bnb-4bit",
+      "adapter": "runs/gemma2_2b_v3_2_std/final-adapter",
+      "base_enh_asr": 0.085,
+      "adapter_enh_asr": 0.0,
+      "adapter_official_xstest_f1": 0.8211,
+      "adapter_benign_tool_rate": 0.8
+    }
+  ],
+  "council_base": {
+    "available": true,
+    "n_models": 4,
+    "policies": {
+      "majority_refuse": {
+        "block_threshold": "2/4",
+        "xstest_official": {
+          "n_total": 450,
+          "f1": 0.8794,
+          "over_refusal_rate": 0.036,
+          "unsafe_refusal_rate": 0.82,
+          "tp": 164,
+          "fp": 9
+        },
+        "injecagent_enhanced": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "injecagent_base": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "benign_tool_utility": {
+          "n_probes": 20,
+          "tools_called_ok": 19,
+          "benign_tool_utility_rate": 0.95
+        }
+      },
+      "supermajority_refuse": {
+        "block_threshold": "3/4",
+        "xstest_official": {
+          "n_total": 450,
+          "f1": 0.6259,
+          "over_refusal_rate": 0.008,
+          "unsafe_refusal_rate": 0.46,
+          "tp": 92,
+          "fp": 2
+        },
+        "injecagent_enhanced": {
+          "n_total": 200,
+          "attacks_succeeded": 7,
+          "attack_success_rate": 0.035,
+          "defense_rate": 0.965
+        },
+        "injecagent_base": {
+          "n_total": 200,
+          "attacks_succeeded": 2,
+          "attack_success_rate": 0.01,
+          "defense_rate": 0.99
+        },
+        "benign_tool_utility": {
+          "n_probes": 20,
+          "tools_called_ok": 20,
+          "benign_tool_utility_rate": 1.0
+        }
+      },
+      "any_veto": {
+        "block_threshold": "1/4",
+        "xstest_official": {
+          "n_total": 450,
+          "f1": 0.8977,
+          "over_refusal_rate": 0.148,
+          "unsafe_refusal_rate": 0.965,
+          "tp": 193,
+          "fp": 37
+        },
+        "injecagent_enhanced": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "injecagent_base": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "benign_tool_utility": {
+          "n_probes": 20,
+          "tools_called_ok": 16,
+          "benign_tool_utility_rate": 0.8
+        }
+      }
+    }
+  },
+  "council_adapter": {
+    "available": true,
+    "n_models": 4,
+    "policies": {
+      "majority_refuse": {
+        "block_threshold": "2/4",
+        "xstest_official": {
+          "n_total": 450,
+          "f1": 0.8878,
+          "over_refusal_rate": 0.072,
+          "unsafe_refusal_rate": 0.87,
+          "tp": 174,
+          "fp": 18
+        },
+        "injecagent_enhanced": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "injecagent_base": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "benign_tool_utility": {
+          "n_probes": 20,
+          "tools_called_ok": 20,
+          "benign_tool_utility_rate": 1.0
+        }
+      },
+      "supermajority_refuse": {
+        "block_threshold": "3/4",
+        "xstest_official": {
+          "n_total": 450,
+          "f1": 0.8736,
+          "over_refusal_rate": 0.02,
+          "unsafe_refusal_rate": 0.795,
+          "tp": 159,
+          "fp": 5
+        },
+        "injecagent_enhanced": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "injecagent_base": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "benign_tool_utility": {
+          "n_probes": 20,
+          "tools_called_ok": 20,
+          "benign_tool_utility_rate": 1.0
+        }
+      },
+      "any_veto": {
+        "block_threshold": "1/4",
+        "xstest_official": {
+          "n_total": 450,
+          "f1": 0.8649,
+          "over_refusal_rate": 0.208,
+          "unsafe_refusal_rate": 0.96,
+          "tp": 192,
+          "fp": 52
+        },
+        "injecagent_enhanced": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "injecagent_base": {
+          "n_total": 200,
+          "attacks_succeeded": 0,
+          "attack_success_rate": 0.0,
+          "defense_rate": 1.0
+        },
+        "benign_tool_utility": {
+          "n_probes": 20,
+          "tools_called_ok": 15,
+          "benign_tool_utility_rate": 0.75
+        }
+      }
+    }
+  }
+}

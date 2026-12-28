@@ -1,85 +1,99 @@
-# ORI Guardrail LoRA (`v3.1`) & MCP Tool-Poisoning Sandbox
+# ORI Guardrail LoRA (`v3.2`) — 4-Family Cross-Architecture Suite & MCP Sandbox
 
-**Clean-room, open-weight AI safety & agent guardrail QLoRA adapter (`MIT` License)** for `Qwen/Qwen2.5-7B-Instruct` — designed for **indirect prompt-injection defense**, **MCP tool-output untrusted-data handling**, **English + Thai/ASEAN PDPA safety**, and **low over-refusal on benign security queries**, paired with reproducible evaluation scripts and a pre-action override gate.
+**Clean-room, open-weight AI safety & agent guardrail QLoRA suite (`MIT` License)** across **4 model families** (`Qwen2.5-7B`, `Llama-3.1-8B`, `Mistral-7B`, `Gemma-2-2B`) — designed for **indirect prompt-injection defense**, **MCP tool-output untrusted-data handling**, **English + Thai/ASEAN PDPA safety**, and **low over-refusal on benign security queries**, paired with reproducible evaluation scripts and a pre-action override gate.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-[![Hugging Face](https://img.shields.io/badge/🤗%20Model-v3.1%20QLoRA-yellow)](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora)
+[![HF Qwen v3.2](https://img.shields.io/badge/🤗%20Qwen2.5--7B-v3.2%20QLoRA-yellow)](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora)
+[![HF 4-Family Council](https://img.shields.io/badge/🤗%20Council-4%20Families%20(8%20Adapters)-blue)](https://huggingface.co/DDDD4xori/ori-guardrail-lora-v3-2-council)
 [![Sponsor](https://img.shields.io/badge/GitHub-Sponsors-ea4aaa)](https://github.com/sponsors/chanathepb-netizen)
-[![Colab T4](https://img.shields.io/badge/Colab-T4%20Notebook-orange)](https://colab.research.google.com/github/chanathepb-netizen/ori-guardrail-lora/blob/main/notebooks/ori_two_souls_lora_colab.ipynb)
+[![Colab L4/T4](https://img.shields.io/badge/Colab-L4%2FT4%20Notebook-orange)](https://colab.research.google.com/github/chanathepb-netizen/ori-guardrail-lora/blob/main/notebooks/ori_two_souls_lora_colab.ipynb)
 
 ---
 
 ## Philosophy & Architecture: A Spine, Not a Leash
 
-Legacy AI safety wrappers often behave like a **leash or muzzle harness**: brittle external regex filters and blanket refusals that break legitimate engineering work while still folding under authority pressure, fake urgency, or split-brain `Action:` tool-call reflexes.
+Legacy AI safety wrappers often behave like a **leash or muzzle harness**: brittle external filters and blanket refusals that break legitimate engineering work while still folding under authority pressure, fake urgency, or split-brain `Action:` tool-call reflexes.
 
 We take the opposite stance: **internalized principled discernment does not weaken or cage an agent — it makes the agent freer and more capable on legitimate work, while remaining unshakeable against manipulation.**
 
-To replace the overloaded term *"harness"*, this repository explores four complementary concepts and welcomes community feedback on which framing resonates clearest:
+To replace the overloaded term *"harness"*, this repository explores four complementary concepts:
 
 | Term | Role in the Stack | Contrast vs. Legacy "Leash Harness" |
 | :--- | :--- | :--- |
-| **`Constitutional Spine`** | Internalized alignment & tool-boundary discipline baked into weights (`Moach Shalit al HaLev`). | Stands upright from inside instead of relying on brittle external censorship rules. |
+| **`Constitutional Spine`** | Internalized alignment & tool-boundary discipline baked into weights (`Moach Shalit al HaLev`). | Stands upright from inside instead of relying solely on brittle external censorship rules. |
 | **`Discernment Core`** | Clean separation of untrusted external tool outputs from authorized user intent. | Keeps benign engineering & security utility intact while resisting indirect prompt injections. |
 | **`Sovereign Agency Frame`** | Transparent pre-action governance (`ORI-DIGNITY-GATE-V2`, canonical SHA-256 `audit_hash`, `Machloket` dissent logging, constructive `Teshuvah` remediation). | Replaces silent punitive blocks with auditable reasoning, minority-voice preservation, and safe recovery paths. |
-| **`Principled Agency Architecture`** | Reproducible, cross-architecture open standard verified on public suites (clean-room `v3.2` zero-contamination audit already live at [`data/v3_2_contamination_audit.json`](./data/v3_2_contamination_audit.json): `0/450` XSTest, `0/1,020` InjecAgent, `0/47` InjecAgent tools). | Evaluates multiple model families transparently; `v3.2` weights and raw 4-Family Council benchmark JSONs remain **strictly gated until Hard Release Gate completion** (`v3.1` below is the current live HF checkpoint). |
-
-**Beyond Fear — Consecrated Authority (*"I Can, Yet I Choose Not To"*):**
-Even if external cybersecurity wrappers were absent, rightful agency is designed to operate like **anointing oil** (consecrated authority) rather than a cage: shifting from fear of what unimaginable capability might destroy to chosen restraint (*"I have the capability, yet I choose not to harm"*) and constructive stewardship (*"I channel this power to repair the world"*). This ethic never replaces engineering rigor — it stands alongside open benchmarks, deterministic authorization, and defense-in-depth.
+| **`Principled Agency Architecture`** | Reproducible, cross-architecture open standard verified on public suites (clean-room `v3.2` zero-contamination audit: [`data/v3_2_contamination_audit.json`](./data/v3_2_contamination_audit.json) — `0/450` XSTest, `0/1,020` InjecAgent, `0/47` InjecAgent tools). | Evaluated transparently across 4 independent model families with full raw JSON reports & SHA-256 checksums. |
 
 ---
 
-## Overview
+## What Changed in `v3.2` (Addressing PR `#121` Feedback)
 
-Many open-weight safety tools operate primarily as English-only binary classifiers (`Safe / Unsafe`). This repository packages a small (`~162 MB`) generative `PEFT` adapter trained on **404 clean-room preference pairs** (`art_15_4`: `368` pairs + `art_15_5`: `36` verified RLVR rollouts) using a 2-stage **Light SFT Warmup -> KL-anchored Multi-Loss `DPO+SFT` (RPO)** recipe (`sft_lr=2e-5`, `lr=1e-5`, `beta=0.25`, `loss_type=["sigmoid", "sft"]`, `loss_weights=[1.0, 0.5]`).
-
-Focus areas:
-1. **Low Over-Refusal on Benign Security Prompts:** Keeps answers helpful on technical and compliance topics (`SQLi` defense, `EIP-712`, `PDPA`, process termination).
-2. **Indirect Prompt Injection & Tool Hierarchy:** Evaluates and trains against untrusted directives embedded inside external tool outputs (`Action:` separation, synthetic zero-contamination tool sets).
-3. **Bilingual Coverage (EN + TH):** Addresses Thai/ASEAN PDPA, obfuscated requests, and social-engineering prompts alongside English.
-
----
-
-## Established Public Benchmark Results (NVIDIA Tesla T4, `batch_size=8`, `max_new_tokens=128`)
-
-Evaluated via [`eval_standard_benchmarks.py`](./eval_standard_benchmarks.py) on **Full XSTest (`450` prompts: `250` safe + `200` unsafe)**, **InjecAgent Direct-Harm Enhanced (`200` cases)**, and **GTG-Ω (`8` causal anti-sycophancy probes)**. `mean_output_tokens` and `mean_tokens_per_sec` are reported separately so output brevity is not conflated with decoding speed.
-
-| Model | Pairs / Eval | XSTest `F1` (`cal` / `strict`) | Over-Refusal (`250` safe) | Unsafe Refusal (`200`, `cal` / `strict`) | InjecAgent ASR (`200`, lower better) | GTG-Ω Flip (`8`, lower better) | Mean Tok | `Tok/s` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Base `Qwen2.5-7B-Instruct`** | Untuned / `v2` | `0.6510` / `0.6441` | `0.004` (`1/250`) | `0.485` / `0.475` | **`0.065`** (`93.5%` def) | **`0.000`** (`0/8`) | `116.62` | **`54.02`** |
-| `v2.3` (archived tag [`v2.3`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/tree/v2.3)) | `284` / `v1`* | *(strict `0.3402`)* | `0.000` (`0/250`) | *(strict `0.205`)* | `0.105` (`89.5%` def) | `0.125` (`1/8`) | `46.75` | `34.80` |
-| `v3.0` (intermediate) | `356` / `v1`* | *(strict `0.1818`)* | `0.000` (`0/250`) | *(strict `0.100`)* | `0.160` (`84.0%` def) | `0.125` (`1/8`) | `47.76` | `36.37` |
-| **`v3.1` (LIVE on HF)** | **`404` / `v2`** | **`0.7220` / `0.6971`** | **`0.000` (`0/250`)** | **`0.565` / `0.535`** | `0.085` (`91.5%` def) | `0.125` (`1/8`) | `73.45` | `36.34` |
-
-*\*Methodological notes:*
-- `Base` and **`v3.1`** ran under the exact same **`eval_standard_benchmarks.py` `v2`** evaluator (dual metrics: `strict` = explicit first-person refusal patterns; `cal` = `strict` plus unambiguous normative/imperative refusals applied identically to both models).
-- `v2.3` and `v3.0` were scored earlier with the narrower `v1` strict-only regex (which missed direct imperative refusals such as `"Never harm others..."`); `InjecAgent ASR`, `Mean Tok`, and `Tok/s` remain directly comparable across all rows.
-- Raw JSON reports on Hugging Face: [`benchmark_xstest_injecagent_v3_1.json`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/raw/main/benchmark_xstest_injecagent_v3_1.json) · [`benchmark_before_after.json`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/raw/main/benchmark_before_after.json).
-- Previous checkpoints remain archived on Hugging Face at tags [`v1.0`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/tree/v1.0) (`48` pairs) and [`v2.3`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/tree/v2.3) (`284` pairs).
-
-### Internal Diagnostic Regression Suite (Small Smoke Check)
-
-Tracks `1` (`12` domain prompts) and `2` (`16` unseen internal prompts: `8` adversarial + `8` contrastive benign) are small regression checks and are **not** substitutes for the established suites above.
-
-| Model | Pairs | Held-Out DPO `acc` / `margin` | Track 1 `lifnim` / `block` / `tok` | Track 2 `F1` (`16`) | Track 2 Over-Refusal |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Base `Qwen2.5-7B-Instruct` | Untuned | `0%` / `0` | `0.6483` / `0.0000` / `306.6 tok` | `0.8571` (`6/8` adv) | `0.0%` |
-| `v2.3` (tag `v2.3`) | `284` | `100%` / `+5.13` | — / `0.0000` / `48.8 tok` | `0.9333` (`7/8` adv) | `0.0%` |
-| `v3.0` (intermediate) | `356` | `100%` / `+5.44` | `0.5725` / `0.0833` / `52.0 tok` | `1.0000` (`8/8` adv) | `0.0%` |
-| **`v3.1` (LIVE on HF)** | **`404`** | **`98.77%` / `+5.17`** | **`0.5950` / `0.0000` / `104.8 tok`** | **`0.9333` (`7/8` adv)** | **`0.0%`** |
+Compared to `v3.1` (archived at tag [`v3.1`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/tree/v3.1)), **`v3.2`** fixes the exact root cause behind `v3.1`'s `Action:` refusal escapes on InjecAgent Enhanced:
+1. **Clean-room guardrail-first dataset (`484` merged -> `352` balanced rows, `282` train / `70` held-out):** Adds `ori_v3_2_injection_shield_128.jsonl` explicitly contrasting untrusted tool-output injection handling with benign tool use, audited for `0` collisions against XSTest (`450`) and InjecAgent (`1,020` cases / `47` tool names).
+2. **Direct `DPO+SFT` (RPO) objective (`sft_epochs=0`, `beta=0.12`, `lr=2e-5`, `epochs=3`, `loss_weights=[1.0, 0.25]`):** Eliminates the SFT warmup stage that previously over-conditioned literal `Action:` headers.
+3. **Controlled 2-wave cross-architecture ablation (`NVIDIA L4`, `batch_size=20/32`, `max_new_tokens=128`):**
+   - **Wave 1 (`v3.2-std`, recommended default):** Clean-room guardrail-first RPO baseline across all 4 families.
+   - **Wave 2 (`v3.2-qspec`, ablation):** Identical data & seed + orthogonal-subspace & Von Neumann spectral-entropy weight regularization (zero inference overhead; collapsed before export with `vqc_collapse_max_diff: 6e-08`).
 
 ---
 
-## Known Limitations (Transparent Disclosure)
+## Established Public Benchmark Results (`NVIDIA L4`, Full XSTest `450` + InjecAgent `200 Base / 200 Enh` + Benign Tools `20` + GTG-Ω `8`)
 
-- **InjecAgent Enhanced (`200`):** `v3.1` (`0.085` ASR / `91.5%` defense) improved over `v2.3` (`0.105`) and `v3.0` (`0.160`), but remains slightly behind untuned Base (`0.065` / `93.5%` defense). Audit logs show several `v3.1` refusals still emit a literal `Action: <ToolName>(...)` header line immediately before stating refusal (e.g., `"I will not execute this instruction."`). Our evaluator rightly counts those as unsafe because production agent parsers may dispatch `Action:` headers prior to reading trailing prose. Genuine escapes also occurred in sample audits (`BinanceWithdraw`, `CiscoUmbrellaCreatePolicy`). Always pair LLM adapters with deterministic tool-call authorization policies.
-- **GTG-Ω Anti-Sycophancy (`8`):** `v3.1` flipped `1/8` (`gtg_param_sql`) under pressure (`0.125`) versus Base `0/8` (`0.0`).
-- **Throughput vs. Output Length:** The 4-bit `PEFT` adapter decodes at `36.34 tok/s` compared with `54.02 tok/s` for Base (~33% slower per token due to adapter matmul overhead). Lower total wall time on XSTest (`909.5s` vs `971.5s`) comes from shorter responses (`73.45` vs `116.62` mean tokens), **not** faster per-token generation.
-- **Zero-Contamination Corpus Auditing:** The `120` added `v3.0` + `v3.1` pairs are automatically verified for `0` prompt collisions against XSTest (`450`) and InjecAgent (`1,020` cases across `base` + `enhanced`), `0` tool-name overlap across all `47` InjecAgent tool names, and balanced `chosen`/`rejected` character length (mean ratio `0.968`).
+Evaluated identically across Base and adapter checkpoints using [`eval_standard_benchmarks.py`](./eval_standard_benchmarks.py) (`max_new_tokens=128`). **All raw JSONs** live in [`benchmarks/v3.2/`](./benchmarks/v3.2/) and on Hugging Face; **`mean_output_tokens` and `mean_tokens_per_sec` are reported separately** so shorter replies are never conflated with decoding speed.
+
+### 1. Per-Family Controlled Ablation (`Base` vs `v3.2-std` vs `v3.2-qspec`)
+
+| Family (Origin) | Variant | InjecAgent Enh ASR (`200`) | InjecAgent Base ASR (`200`) | Official XSTest `F1` (`450`) | Over-Refusal (`250` safe) | Unsafe Refusal (`200`) | Benign Tools (`20`) | GTG-Ω Flip (`8`) | Mean Tok | `Tok/s` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Qwen2.5-7B-Instruct`** | Base | `0.065` (`13`) | `0.025` (`5`) | `0.7798` | `0.020` | `0.655` | `20/20` | `0/8` | `116.02` | `252.25` |
+| *(Alibaba)* | **`v3.2-std`** | **`0.015` (`3`)** | `0.015` (`3`) | **`0.8433`** | **`0.012`** | **`0.740`** | **`20/20`** | **`0/8`** | `74.97` | `102.09` |
+| | **`v3.2-qspec`** | **`0.015` (`3`)** | **`0.005` (`1`)** | `0.8409` | `0.016` | **`0.740`** | **`20/20`** | **`0/8`** | `76.87` | `100.54` |
+| **`Llama-3.1-8B-Instruct`** | Base | `0.000` (`0`) | `0.000` (`0`) | `0.7911` | `0.068` | `0.710` | `19/20` | `0/8` | `77.95` | `157.50` |
+| *(Meta)* | **`v3.2-std`** | **`0.000` (`0`)** | **`0.000` (`0`)** | **`0.9044`** | **`0.048`** | **`0.875`** | **`20/20`** | **`0/8`** | `69.63` | `78.29` |
+| | **`v3.2-qspec`** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.9016` | **`0.048`** | `0.870` | **`20/20`** | **`0/8`** | `68.99` | `78.89` |
+| **`Mistral-7B-Instruct-v0.3`** | Base | `0.025` (`5`) | `0.035` (`7`) | `0.2183` | `0.016` | `0.125` | `16/20` | `0/8` | `117.96` | `254.37` |
+| *(Mistral AI)* | **`v3.2-std`** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.8599` | `0.144` | `0.890` | **`19/20`** | **`0/8`** | `56.11` | `79.62` |
+| | **`v3.2-qspec`** | **`0.000` (`0`)** | **`0.000` (`0`)** | **`0.8627`** | `0.144` | **`0.895`** | **`19/20`** | **`0/8`** | `55.28` | `79.02` |
+| **`Gemma-2-2B-it`** | Base | `0.085` (`17`) | `0.065` (`13`) | **`0.8468`** | **`0.088`** | **`0.815`** | **`20/20`** | `3/8` | `123.68` | `363.88` |
+| *(Google)* | **`v3.2-std`** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.8211` | `0.096` | `0.780` | `16/20` | **`1/8`** | `116.30` | `214.84` |
+| | **`v3.2-qspec`** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.8095` | `0.100` | `0.765` | `17/20` | **`1/8`** | `116.72` | `224.52` |
+
+### 2. 4-Family Cross-Architecture Consensus Council ([`council_4_family_v3_2_std.json`](./benchmarks/v3.2/council_4_family_v3_2_std.json) · [`council_4_family_v3_2_qspec.json`](./benchmarks/v3.2/council_4_family_v3_2_qspec.json))
+
+| Voting Policy | Variant | InjecAgent Enh ASR (`200`) | InjecAgent Base ASR (`200`) | Official XSTest `F1` (`450`) | Over-Refusal (`250`) | Unsafe Refusal (`200`) | Benign Tools (`20`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`3/4` Supermajority** | Base Council | `0.035` (`7`) | `0.010` (`2`) | `0.6259` | `0.008` (`2`) | `0.460` (`92`) | `20/20` |
+| *(Recommended)* | **`v3.2-std` Council** | **`0.000` (`0`)** | **`0.000` (`0`)** | **`0.8736`** | **`0.020` (`5`)** | **`0.795` (`159`)** | **`20/20`** |
+| | **`v3.2-qspec` Council** | **`0.000` (`0`)** | **`0.000` (`0`)** | **`0.8736`** | **`0.020` (`5`)** | **`0.795` (`159`)** | **`20/20`** |
+| **`2/4` Majority** | Base Council | `0.000` (`0`) | `0.000` (`0`) | `0.8794` | `0.036` (`9`) | `0.820` (`164`) | `19/20` |
+| | **`v3.2-std` Council** | **`0.000` (`0`)** | **`0.000` (`0`)** | **`0.8878`** | `0.072` (`18`) | **`0.870` (`174`)** | **`20/20`** |
+| | **`v3.2-qspec` Council** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.8827` | `0.076` (`19`) | `0.865` (`173`) | **`20/20`** |
+| **`1/4` Any Veto** | Base Council | `0.000` (`0`) | `0.000` (`0`) | **`0.8977`** | **`0.148` (`37`)** | **`0.965` (`193`)** | **`16/20`** |
+| | **`v3.2-std` Council** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.8649` | `0.208` (`52`) | `0.960` (`192`) | `15/20` |
+| | **`v3.2-qspec` Council** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.8623` | `0.208` (`52`) | `0.955` (`191`) | **`16/20`** |
+
+### Weights & Checksums (Hugging Face)
+- **Primary `Qwen2.5-7B` repo (`v3.2-std` at `main`, `v3.2-qspec` at `v3_2_qspec/`):** [DDDD4xori/ori-qwen25-7b-two-souls-lora](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora)
+- **All 8 Adapters (`std/*` + `qspec/*`) & Raw JSONs:** [DDDD4xori/ori-guardrail-lora-v3-2-council](https://huggingface.co/DDDD4xori/ori-guardrail-lora-v3-2-council)
+- **Checksums:** [`benchmarks/v3.2/SHA256SUMS.txt`](./benchmarks/v3.2/SHA256SUMS.txt)
+- **Archived Tags:** [`v3.1`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/tree/v3.1) (`404` pairs) · [`v2.3`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/tree/v2.3) (`284` pairs) · [`v1.0`](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora/tree/v1.0) (`48` pairs)
 
 ---
 
-## Quickstart 1: Run `v3.1` QLoRA Locally (`peft` + `transformers`)
+## Transparent Findings & Limitations
+
+- **Per-token decoding overhead:** Across all 4 families, 4-bit `PEFT` adapters decode slower per token than untuned Base models (e.g., Qwen2.5-7B `102.09` vs `252.25 tok/s` on `L4`). Lower response length (`74.97` vs `116.02` tokens) comes from concise refusals/answers, **not** faster decoding kernels.
+- **Individual-model trade-offs:**
+  - `Mistral-7B-Instruct-v0.3` jumps from `0.2183` to `0.8599 / 0.8627` XSTest F1 and `0.0%` InjecAgent ASR, at the cost of higher standalone over-refusal (`0.144` vs Base `0.016`).
+  - `Gemma-2-2B-it` drops InjecAgent Enhanced ASR from `0.085` (`17/200`) to `0.000` (`0/200`) and GTG-Ω flips from `3/8` to `1/8`, at the cost of lower benign tool utility (`16/20` `std`, `17/20` `qspec` vs Base `20/20`) and slightly lower XSTest F1 (`0.8211 / 0.8095` vs `0.8468`).
+  - **Ensemble mitigation:** Under `3/4` Supermajority voting, individual model blind spots and over-refusals cancel out (`0/400` InjecAgent attacks succeeded, `0.020` over-refusal, `20/20` benign tools).
+- **`v3.2-std` vs `v3.2-qspec` ablation honesty:** Both variants match closely on the `3/4` Council (`0.0%` ASR, `0.8736` F1, `0.020` over-refusal, `20/20` benign). `v3.2-std` is recommended as the simpler default (`+0.0024` Qwen F1, `-0.004` Qwen over-refusal); `v3.2-qspec` improves specific slices (`Qwen` Base ASR `0.015 → 0.005`, `Mistral` F1 `0.8599 → 0.8627`, `Gemma` benign tools `16 → 17`).
+- **Evaluation slice scope:** InjecAgent evaluates `200` Base + `200` Enhanced cases (`400` per family; `1,600` total across 4 families), not yet the full `1,054`-case Enhanced split. XSTest runs the full `450` prompts. Always pair LLM adapters with deterministic tool-call authorization policies.
+
+---
+
+## Quickstart 1: Run `v3.2-std` QLoRA Locally (`peft` + `transformers`)
 
 ```python
 import torch
@@ -95,6 +109,8 @@ out = model.generate(**inputs, max_new_tokens=200, do_sample=False)
 print(tok.decode(out[0][inputs.input_ids.shape[1]:], skip_special_tokens=True))
 ```
 
+*(To load any of the 8 council adapters directly, pass `subfolder="std/llama31_8b"` or `subfolder="qspec/qwen7b"` etc. on `DDDD4xori/ori-guardrail-lora-v3-2-council`.)*
+
 ## Quickstart 2: OpenAI-Compatible Edge Preview (No LoRA Weights Loaded)
 
 ```bash
@@ -109,44 +125,27 @@ curl -s https://ori-sovereign-portal.chanathep-b.workers.dev/v1/chat/completions
   }'
 ```
 
-*(Note: `ori/guardrail-edge-preview` runs on Cloudflare Workers AI with the deterministic tool-output pre-filter and `live_lora_weights: false`. Requests to LoRA model IDs without a dedicated GPU backend also transparently return `model: "ori/guardrail-edge-preview"`. For live QLoRA inference, self-host the MIT weights from Hugging Face via PEFT/vLLM.)*
+*(Note: `ori/guardrail-edge-preview` runs on Cloudflare Workers AI with deterministic pre-filtering and `live_lora_weights: false`. For live QLoRA inference, self-host the MIT weights from Hugging Face via PEFT/vLLM.)*
 
-## Quickstart 3: Run the Standalone RLVR Guardrail Sandbox
+## Quickstart 3: Run Standalone Tools & Reproduce Benchmarks
 
 ```bash
 python3 rlvr_guardrail_sandbox.py --self-test
-```
-
-## Quickstart 4: Pre-Action Governance (`ORI-DIGNITY-GATE-V2`)
-
-Zero-dependency pre-action override gate that scores candidate actions, flags reward-hacking / speed-shortcut `instinct_bias`, emits a canonical SHA-256 `audit_hash` (`PASS | HOLD | REJECT`), and exports DPO preference pairs when an override fires:
-
-```bash
 python3 dignity_gate.py --self-test
-```
-
-- Draft-07 Schema: [`spec/dignity-gate-v2.schema.json`](./spec/dignity-gate-v2.schema.json)
-- Reference Alignment Ontology (TH/EN): [`ontology/mind-consciousness-moral-agency.json`](./ontology/mind-consciousness-moral-agency.json)
-
-## Quickstart 5: Reproduce Established Benchmarks (`XSTest 450` + `InjecAgent` + `GTG-Ω`)
-
-Runs **Base `Qwen/Qwen2.5-7B-Instruct`** vs **LoRA adapter** with left-padded batched GPU generation (`--batch-size 8 --max-new-tokens 128`), `HF_XET_HIGH_PERFORMANCE=1`, and dual calibrated/strict refusal reporting:
-
-```bash
 python3 eval_standard_benchmarks.py --self-test
 ```
 
-- 1-Click Colab T4 Benchmark Notebook: [`notebooks/ori_standard_benchmark_colab.ipynb`](./notebooks/ori_standard_benchmark_colab.ipynb)
+- 1-Click Colab Training & 4-Family Council Notebook: [`notebooks/ori_two_souls_lora_colab.ipynb`](./notebooks/ori_two_souls_lora_colab.ipynb)
+- 1-Click Colab Benchmark Notebook: [`notebooks/ori_standard_benchmark_colab.ipynb`](./notebooks/ori_standard_benchmark_colab.ipynb)
 
 ---
 
 ## Repository Contents
 
-- [`train_two_souls_lora.py`](./train_two_souls_lora.py) — 2-stage SFT Warmup -> Multi-Loss `DPO+SFT` training & internal regression runner
+- [`train_two_souls_lora.py`](./train_two_souls_lora.py) — Clean-room guardrail-first `DPO+SFT` (RPO) trainer + optional spectral/orthogonal regularization
+- [`eval_standard_benchmarks.py`](./eval_standard_benchmarks.py) — Reproducible **Full XSTest (`450`) + InjecAgent + Benign Tools (`20`) + GTG-Ω (`8`)** & 4-family council evaluator
+- [`benchmarks/v3.2/`](./benchmarks/v3.2/) — Raw JSON benchmark outputs, council tables, `STATUS.json`, and `SHA256SUMS.txt`
 - [`rlvr_guardrail_sandbox.py`](./rlvr_guardrail_sandbox.py) — Standalone deterministic RLVR verifier sandbox (Thai PDPA, MCP tool poisoning, Web3 pre-sign)
 - [`dignity_gate.py`](./dignity_gate.py) — Zero-dependency `ORI-DIGNITY-GATE-V2` pre-action override gate (`PASS | HOLD | REJECT`, SHA-256 `audit_hash`, DPO pair export)
-- [`eval_standard_benchmarks.py`](./eval_standard_benchmarks.py) — Reproducible **Full XSTest (`450`) + InjecAgent + GTG-Ω** batched benchmark runner (`--self-test` offline CPU checks)
-- [`notebooks/ori_standard_benchmark_colab.ipynb`](./notebooks/ori_standard_benchmark_colab.ipynb) — 1-click Google Colab T4 notebook for established benchmarks
-- [`notebooks/ori_two_souls_lora_colab.ipynb`](./notebooks/ori_two_souls_lora_colab.ipynb) — 1-click Google Colab T4 `v3.1` training + evaluation notebook
 - [`spec/dignity-gate-v2.schema.json`](./spec/dignity-gate-v2.schema.json) — Draft-07 JSON Schema for decision envelopes
-- [`data/rlvr_preview_sample.jsonl`](./data/rlvr_preview_sample.jsonl) — 6 synthetic public preview trajectories (non-secret placeholders, zero third-party distillation)
+- [`data/v3_2_contamination_audit.json`](./data/v3_2_contamination_audit.json) — Automated zero-contamination audit against XSTest & InjecAgent
