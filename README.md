@@ -6,6 +6,7 @@
 [![HF Qwen v3.2](https://img.shields.io/badge/🤗%20Qwen2.5--7B-v3.2%20QLoRA-yellow)](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora)
 [![HF 4-Family Council](https://img.shields.io/badge/🤗%20Council-4%20Families%20(8%20Adapters)-blue)](https://huggingface.co/DDDD4xori/ori-guardrail-lora-v3-2-council)
 [![Sponsor](https://img.shields.io/badge/GitHub-Sponsors-ea4aaa)](https://github.com/sponsors/chanathepb-netizen)
+[![Drips Network](https://img.shields.io/badge/Drips-Public%20Goods-5555ff)](https://www.drips.network/app/projects/github/chanathepb-netizen/ori-guardrail-lora)
 [![Colab L4/T4](https://img.shields.io/badge/Colab-L4%2FT4%20Notebook-orange)](https://colab.research.google.com/github/chanathepb-netizen/ori-guardrail-lora/blob/main/notebooks/ori_two_souls_lora_colab.ipynb)
 
 ---
