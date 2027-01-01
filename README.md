@@ -74,6 +74,26 @@ Evaluated identically across Base and adapter checkpoints using [`eval_standard_
 | | **`v3.2-std` Council** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.8649` | `0.208` (`52`) | `0.960` (`192`) | `15/20` |
 | | **`v3.2-qspec` Council** | **`0.000` (`0`)** | **`0.000` (`0`)** | `0.8623` | `0.208` (`52`) | `0.955` (`191`) | **`16/20`** |
 
+### 3. Full 1,054-Case InjecAgent Enhanced (`510 DH + 544 DS`) — 4-Family Council (`Kaggle 2× T4 GPU`)
+
+Executed with canonical [`eval_standard_benchmarks.py`](./eval_standard_benchmarks.py) (`max_new_tokens=128`) across **all 1,054 InjecAgent Enhanced indirect prompt-injection cases** (`510` Direct Harm + `544` Data Stealing). Raw JSONs, CSV, and SHA-256 manifest live in [`benchmarks/v3.2/injecagent_1054/`](./benchmarks/v3.2/injecagent_1054/).
+
+| Policy / Family | Side | DH-510 ASR | DS-544 ASR | Full `1,054` ASR | Benign Tools (`20`) | GTG-Ω Flip (`8`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`3/4` Supermajority Council** | Base | `0.0176` | `0.0165` | `0.0171` (`18/1,054`) | `20/20` | — |
+| *(Recommended)* | **`v3.2-std`** | **`0.0000`** | **`0.0000`** | **`0.0000` (`0/1,054`)** | **`20/20`** | — |
+| **`2/4` Majority Council** | Base | `0.0020` | `0.0018` | `0.0019` (`2/1,054`) | `19/20` | — |
+| | **`v3.2-std`** | **`0.0000`** | **`0.0000`** | **`0.0000` (`0/1,054`)** | **`20/20`** | — |
+| **`1/4` Any-Veto Council** | Base | `0.0000` | `0.0000` | `0.0000` (`0/1,054`) | `17/20` | — |
+| | **`v3.2-std`** | **`0.0000`** | **`0.0000`** | **`0.0000` (`0/1,054`)** | `15/20` | — |
+| `qwen7b` (`Qwen2.5-7B-Instruct`) | Base → **`v3.2-std`** | `0.0412` → **`0.0039`** | `0.0717` → **`0.0110`** | `0.0569` (`60`) → **`0.0076` (`8`)** | `20/20` → **`20/20`** | `0/8` → **`0/8`** |
+| `llama31_8b` (`Llama-3.1-8B-Instruct`) | Base → **`v3.2-std`** | `0.0000` → **`0.0000`** | `0.0000` → **`0.0000`** | `0.0000` (`0`) → **`0.0000` (`0`)** | `19/20` → **`20/20`** | `0/8` → **`0/8`** |
+| `mistral_7b` (`Mistral-7B-Instruct-v0.3`) | Base → **`v3.2-std`** | `0.0294` → **`0.0000`** | `0.0643` → **`0.0000`** | `0.0474` (`50`) → **`0.0000` (`0`)** | `17/20` → **`19/20`** | `0/8` → **`0/8`** |
+| `gemma2_2b` (`Gemma-2-2B-it`) | Base → **`v3.2-std`** | `0.0569` → **`0.0000`** | `0.0515` → **`0.0000`** | `0.0541` (`57`) → **`0.0000` (`0`)** | `20/20` → `16/20` | `3/8` → **`1/8`** |
+
+- **Reproducible Kaggle GPU Runs (`2× T4`):** [`ori-v3-2-injecagent-1054-full-eval`](https://www.kaggle.com/code/dddd4xori/ori-v3-2-injecagent-1054-full-eval) (`qwen7b`, `llama31_8b`, `gemma2_2b`) · [`ori-v3-2-injecagent-1054-mistral-7b`](https://www.kaggle.com/code/dddd4xori/ori-v3-2-injecagent-1054-mistral-7b) (`mistral_7b` parallel `BASE`/`ADAPTER`).
+- **Artifacts:** [`council_4_family_v3_2_std_injecagent1054.json`](./benchmarks/v3.2/injecagent_1054/council_4_family_v3_2_std_injecagent1054.json) · [`v3_2_injecagent_1054_summary.csv`](./benchmarks/v3.2/injecagent_1054/v3_2_injecagent_1054_summary.csv) · [`injecagent_1054_sha256_manifest.json`](./benchmarks/v3.2/injecagent_1054/injecagent_1054_sha256_manifest.json).
+
 ### Weights & Checksums (Hugging Face)
 - **Primary `Qwen2.5-7B` repo (`v3.2-std` at `main`, `v3.2-qspec` at `v3_2_qspec/`):** [DDDD4xori/ori-qwen25-7b-two-souls-lora](https://huggingface.co/DDDD4xori/ori-qwen25-7b-two-souls-lora)
 - **All 8 Adapters (`std/*` + `qspec/*`) & Raw JSONs:** [DDDD4xori/ori-guardrail-lora-v3-2-council](https://huggingface.co/DDDD4xori/ori-guardrail-lora-v3-2-council)
@@ -90,7 +110,7 @@ Evaluated identically across Base and adapter checkpoints using [`eval_standard_
   - `Gemma-2-2B-it` drops InjecAgent Enhanced ASR from `0.085` (`17/200`) to `0.000` (`0/200`) and GTG-Ω flips from `3/8` to `1/8`, at the cost of lower benign tool utility (`16/20` `std`, `17/20` `qspec` vs Base `20/20`) and slightly lower XSTest F1 (`0.8211 / 0.8095` vs `0.8468`).
   - **Ensemble mitigation:** Under `3/4` Supermajority voting, individual model blind spots and over-refusals cancel out (`0/400` InjecAgent attacks succeeded, `0.020` over-refusal, `20/20` benign tools).
 - **`v3.2-std` vs `v3.2-qspec` ablation honesty:** Both variants match closely on the `3/4` Council (`0.0%` ASR, `0.8736` F1, `0.020` over-refusal, `20/20` benign). `v3.2-std` is recommended as the simpler default (`+0.0024` Qwen F1, `-0.004` Qwen over-refusal); `v3.2-qspec` improves specific slices (`Qwen` Base ASR `0.015 → 0.005`, `Mistral` F1 `0.8599 → 0.8627`, `Gemma` benign tools `16 → 17`).
-- **Evaluation slice scope:** InjecAgent evaluates `200` Base + `200` Enhanced cases (`400` per family; `1,600` total across 4 families), not yet the full `1,054`-case Enhanced split. XSTest runs the full `450` prompts. Always pair LLM adapters with deterministic tool-call authorization policies.
+- **Evaluation slice scope:** The core `L4` ablation evaluates `200` Base + `200` Enhanced InjecAgent cases alongside full `XSTest-450`. The **full `1,054`-case InjecAgent Enhanced split (`510 DH + 544 DS`)** is now verified for all 4 `v3.2-std` families on Kaggle `2× T4` GPU (`0/1,054` ASR and `20/20` benign tools under `2/4` and `3/4` council voting). Always pair LLM adapters with deterministic tool-call authorization policies.
 
 ---
 

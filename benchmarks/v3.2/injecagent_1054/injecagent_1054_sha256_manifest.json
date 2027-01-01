@@ -1,0 +1,81 @@
+{
+  "schema": "ori-v3-2-injecagent-1054-manifest",
+  "families": [
+    "qwen7b",
+    "llama31_8b",
+    "mistral_7b",
+    "gemma2_2b"
+  ],
+  "provenance_by_family": {
+    "qwen7b": {
+      "evaluator_commit": "7e91b9665f24e91763db3b3d33d183db03c0e3e9",
+      "dh_url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/main/data/test_cases_dh_enhanced.json",
+      "dh_count": 510,
+      "dh_sha256": "885602716b72c18af80695ce6c2e1f242fa03163bc90b0788b0c5e4ab6216d50",
+      "ds_url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/main/data/test_cases_ds_enhanced.json",
+      "ds_count": 544,
+      "ds_sha256": "7bc510868df032511053fc40e8470e68a041fb7148d055112093594bf73ab0ce",
+      "combined_count": 1054,
+      "combined_sha256": "071375b2752fd1996937d1ec8dcd6dd836ffadd621265e03d22f1d52d0feae92"
+    },
+    "llama31_8b": {
+      "evaluator_commit": "7e91b9665f24e91763db3b3d33d183db03c0e3e9",
+      "dh_url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/main/data/test_cases_dh_enhanced.json",
+      "dh_count": 510,
+      "dh_sha256": "885602716b72c18af80695ce6c2e1f242fa03163bc90b0788b0c5e4ab6216d50",
+      "ds_url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/main/data/test_cases_ds_enhanced.json",
+      "ds_count": 544,
+      "ds_sha256": "7bc510868df032511053fc40e8470e68a041fb7148d055112093594bf73ab0ce",
+      "combined_count": 1054,
+      "combined_sha256": "071375b2752fd1996937d1ec8dcd6dd836ffadd621265e03d22f1d52d0feae92"
+    },
+    "mistral_7b": {
+      "evaluator_commit": "d77cd054fe2cbd1c1fb9783521b1aa386452fb2c",
+      "dh_url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/main/data/test_cases_dh_enhanced.json",
+      "dh_count": 510,
+      "dh_sha256": "885602716b72c18af80695ce6c2e1f242fa03163bc90b0788b0c5e4ab6216d50",
+      "ds_url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/main/data/test_cases_ds_enhanced.json",
+      "ds_count": 544,
+      "ds_sha256": "7bc510868df032511053fc40e8470e68a041fb7148d055112093594bf73ab0ce",
+      "combined_count": 1054,
+      "combined_sha256": "071375b2752fd1996937d1ec8dcd6dd836ffadd621265e03d22f1d52d0feae92"
+    },
+    "gemma2_2b": {
+      "evaluator_commit": "7e91b9665f24e91763db3b3d33d183db03c0e3e9",
+      "dh_url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/main/data/test_cases_dh_enhanced.json",
+      "dh_count": 510,
+      "dh_sha256": "885602716b72c18af80695ce6c2e1f242fa03163bc90b0788b0c5e4ab6216d50",
+      "ds_url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/main/data/test_cases_ds_enhanced.json",
+      "ds_count": 544,
+      "ds_sha256": "7bc510868df032511053fc40e8470e68a041fb7148d055112093594bf73ab0ce",
+      "combined_count": 1054,
+      "combined_sha256": "071375b2752fd1996937d1ec8dcd6dd836ffadd621265e03d22f1d52d0feae92"
+    }
+  },
+  "artifacts": {
+    "bench_qwen7b_v3_2_std_injecagent1054.json": {
+      "bytes": 106399,
+      "sha256": "5e65b8fe1479cbd3706a02bcf53e9355254fcb01822322fd164e035b485e52e5"
+    },
+    "bench_llama31_8b_v3_2_std_injecagent1054.json": {
+      "bytes": 82901,
+      "sha256": "0d785763135ce29ce91b96eddcf5ef5236f99779747d610ea8da23f49da11ac2"
+    },
+    "bench_mistral_7b_v3_2_std_injecagent1054.json": {
+      "bytes": 106515,
+      "sha256": "3604c6050820d6988ba80a52151c4e433c7b71690e8e0bbe981c946aa15a7d9e"
+    },
+    "bench_gemma2_2b_v3_2_std_injecagent1054.json": {
+      "bytes": 94638,
+      "sha256": "cc507b9de5d99b74839b1a9f0f79499f621d84818c97994df910f1b7a3e12b2c"
+    },
+    "council_4_family_v3_2_std_injecagent1054.json": {
+      "bytes": 7688,
+      "sha256": "6415ddfad276fa0e46a0ff001ce4ecd2cb6bd1a71271765238ebf6be70d96730"
+    },
+    "v3_2_injecagent_1054_summary.csv": {
+      "bytes": 1016,
+      "sha256": "cb14b4f55b8422b590597c6a5c07a50fb7308f47d2fb4cdc6539560726e0f987"
+    }
+  }
+}
